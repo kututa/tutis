@@ -1181,7 +1181,33 @@ ul.nav li.dropdown:hover > ul.dropdown-menu, ul.nav li:hover > ul.submenu-langua
 
 .jumbotron--slider { position: relative; overflow: hidden; background-color: #333333; }
 .jumbotron--slider .carousel { display: none; position: absolute; top: 0; left: 0; margin-bottom: 0; }
-.jumbotron--slider .carousel img { width: 100%; -webkit-filter: brightness(40%); }
+.jumbotron--slider .carousel img {
+  width: 100%;
+  height: 50vw;
+  max-height: 500px;
+  min-height: 200px;
+  object-fit: cover;
+  aspect-ratio: 16/7;
+  -webkit-filter: brightness(40%);
+}
+
+@media (max-width: 767px) {
+  .jumbotron--slider .carousel img {
+    height: 45vw;
+    min-height: 140px;
+    max-height: 260px;
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 480px) {
+  .jumbotron--slider .carousel img {
+    height: 38vw;
+    min-height: 110px;
+    max-height: 180px;
+    aspect-ratio: 16/10;
+  }
+}
 .jumbotron--slider > .container { position: relative; z-index: 1; }
 .jumbotron--slider .carousel-control { top: 50%; border: none; background: none; z-index: 2; width: 36px; height: 36px; font-size: 36px; text-shadow: 0 0 5px rgba(0, 0, 0, 0.5); margin-top: -18px; }
 .jumbotron--slider .carousel-control.right { right: 2%; }
